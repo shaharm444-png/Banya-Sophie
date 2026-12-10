@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>Banya Sophie</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--sf:#f7f5fb;--tx:#222233;--mu:#777788;--pr:#e0457b;--pr2:#7a4dd8;--bd:#e8e5f0;--ok:#25d366;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17161d;--sf:#201f29;--tx:#f1eff7;--mu:#a09eb0;--bd:#33313f}}
+:root[data-theme="dark"]{--bg:#17161d;--sf:#201f29;--tx:#f1eff7;--mu:#a09eb0;--bd:#33313f}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;font-family:Heebo,Arial,sans-serif;background:var(--bg);color:var(--tx)}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--bd)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+.bar{max-width:1200px;margin:auto;display:flex;gap:12px;align-items:center;padding:10px 16px}
+.logo{font-weight:800;font-size:24px;background:linear-gradient(90deg,var(--pr),var(--pr2));-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap;cursor:pointer}
+.search{flex:1;display:flex;background:var(--sf);border:1px solid var(--bd);border-radius:24px;overflow:hidden}
+.search input{flex:1;border:0;background:transparent;padding:10px 16px;font:inherit;color:var(--tx);outline:0;min-width:0}
+button,select,input,textarea{font-family:inherit}
+.btn{background:linear-gradient(90deg,var(--pr),var(--pr2));color:#fff;border:0;border-radius:20px;padding:9px 18px;font-weight:700;cursor:pointer;font-size:14px}
+.btn.alt{background:var(--sf);color:var(--tx);border:1px solid var(--bd)}
+.btn.red{background:#d33}
+.cats{max-width:1200px;margin:auto;display:flex;gap:8px;overflow-x:auto;padding:4px 16px 12px}
+.chip{border:1px solid var(--bd);background:var(--bg);color:var(--tx);padding:7px 16px;border-radius:20px;cursor:pointer;white-space:nowrap;font-size:14px}
+.chip.on{background:var(--pr);color:#fff;border-color:var(--pr)}
+main{max-width:1200px;margin:auto;padding:16px}
+.hero{background:linear-gradient(120deg,#ffe3ee,#e9defc);border-radius:18px;padding:24px;margin-bottom:16px;color:#33264d}
+.hero h1{margin:0 0 4px;font-size:26px}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.tools input,.tools select{border:1px solid var(--bd);background:var(--sf);color:var(--tx);border-radius:12px;padding:8px 10px;font-size:14px}
+.tools input[type=number]{width:90px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px}
+.card{border:1px solid var(--bd);border-radius:14px;overflow:hidden;background:var(--bg);cursor:pointer;display:flex;flex-direction:column}
+.card:hover{box-shadow:0 6px 18px rgba(122,77,216,.15)}
+.card .im{aspect-ratio:1;background:var(--sf);object-fit:cover;width:100%;display:block}
+.card .in{padding:10px}
+.card h3{margin:0 0 4px;font-size:15px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.price{color:var(--pr);font-weight:800;font-size:17px}
+.tag{font-size:12px;color:var(--mu)}
+.empty{text-align:center;color:var(--mu);padding:50px 10px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:20;display:flex;align-items:center;justify-content:center;padding:12px}
+.box{background:var(--bg);border-radius:18px;max-width:640px;width:100%;max-height:92vh;overflow:auto;padding:18px}
+.box img.main{width:100%;max-height:380px;object-fit:contain;background:var(--sf);border-radius:12px}
+.thumbs{display:flex;gap:6px;margin:8px 0;overflow-x:auto}
+.thumbs img{width:60px;height:60px;object-fit:cover;border-radius:8px;cursor:pointer;border:2px solid transparent}
+.wa{display:inline-flex;align-items:center;gap:6px;background:var(--ok);color:#fff;text-decoration:none;border-radius:22px;padding:11px 20px;font-weight:700;margin-top:10px}
+.f{display:flex;flex-direction:column;gap:10px}
+.f input,.f textarea,.f select{border:1px solid var(--bd);background:var(--sf);color:var(--tx);border-radius:10px;padding:10px;font-size:15px;width:100%}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.arow{display:flex;gap:10px;align-items:center;border:1px solid var(--bd);border-radius:12px;padding:8px;margin-bottom:8px}
+.arow img{width:54px;height:54px;object-fit:cover;border-radius:8px;background:var(--sf)}
+.arow .t{flex:1;min-width:0}
+.pv{display:flex;gap:6px;flex-wrap:wrap}
+.pv div{position:relative}.pv img{width:64px;height:64px;object-fit:cover;border-radius:8px}
+.pv b{position:absolute;top:-6px;left:-6px;background:#d33;color:#fff;border-radius:50%;width:20px;height:20px;text-align:center;cursor:pointer;font-size:13px;line-height:20px}
+footer{text-align:center;color:var(--mu);padding:24px;font-size:13px}
+.note{background:var(--sf);border:1px solid var(--bd);border-radius:10px;padding:10px;font-size:13px;color:var(--mu)}
+@media(max-width:520px){.grid{grid-template-columns:repeat(2,1fr);gap:10px}.logo{font-size:20px}.hero h1{font-size:21px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="bar">
+  <div class="logo" onclick="resetAll()">🛍️ Banya Sophie</div>
+  <div class="search"><input id="q" type="search" placeholder="חיפוש מוצרים..." oninput="S.q=this.value;render()"></div>
+  <button class="btn alt" onclick="openAdmin()">ניהול</button>
+ </div>
+ <div class="cats" id="cats"></div>
+</header>
+<main>
+ <div class="hero"><h1>ברוכים הבאים ל-Banya Sophie</h1><div>מוצרים מגניבים במחירים טובים — צרו קשר עם המוכר ישירות בוואטסאפ</div></div>
+ <div class="tools">
+  <select id="sort" onchange="S.sort=this.value;render()">
+   <option value="new">החדשים ביותר</option><option value="lo">מחיר: מנמוך לגבוה</option><option value="hi">מחיר: מגבוה לנמוך</option><option value="az">לפי שם (א-ת)</option>
+  </select>
+  <input id="mn" type="number" min="0" placeholder="ממחיר" oninput="S.min=this.value;render()">
+  <input id="mx" type="number" min="0" placeholder="עד מחיר" oninput="S.max=this.value;render()">
+  <span class="tag" id="cnt"></span>
+ </div>
+ <div class="grid" id="grid"></div>
+ <div class="empty" id="empty" hidden></div>
+</main>
+<footer>© Banya Sophie</footer>
+<div id="modal"></div>
+
+<script>
+const CATS=["אלקטרוניקה","גיימינג","בגדים","נעליים","רהיטים","ספורט","צעצועים","שונות"];
+const ICON={"אלקטרוניקה":"📱","גיימינג":"🎮","בגדים":"👗","נעליים":"👟","רהיטים":"🛋️","ספורט":"⚽","צעצועים":"🧸","שונות":"✨"};
+const PW_HASH="faae6639b1836c17b67d64f9d86a7b67fe54af35beae0153c0c951d63511088d";
+const S={q:"",cat:"",sort:"new",min:"",max:"",products:[],wa:"",ready:false,admin:false,db:null,assets:null,canWrite:false};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt=n=>"₪"+Number(n).toLocaleString("he-IL");
+const imgUrl=p=>p.images&&p.images[0]?"/uploads/"+p.images[0]:"data:image/svg+xml,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200"><rect width="200" height="200" fill="#eee"/><text x="100" y="115" font-size="60" text-anchor="middle">'+(ICON[p.cat]||"🛍️")+'</text></svg>');
+async function sha(s){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
+
+function resetAll(){S.q="";S.cat="";S.min="";S.max="";S.sort="new";$("q").value="";$("mn").value="";$("mx").value="";$("sort").value="new";render()}
+function renderCats(){
+ $("cats").innerHTML=[["","הכל"],...CATS.map(c=>[c,ICON[c]+" "+c])].map(([v,l])=>`<button class="chip${S.cat===v?" on":""}" data-c="${esc(v)}">${esc(l)}</button>`).join("");
+ $("cats").querySelectorAll("button").forEach(b=>b.onclick=()=>{S.cat=b.dataset.c;render()});
+}
+function list(){
+ const q=S.q.trim().toLowerCase();
+ let a=S.products.filter(p=>(!S.cat||p.cat===S.cat)&&(!q||(p.name+" "+(p.desc||"")).toLowerCase().includes(q))&&(S.min===""||p.price>=+S.min)&&(S.max===""||p.price<=+S.max));
+ const k=S.sort;
+ a.sort((x,y)=>k==="lo"?x.price-y.price:k==="hi"?y.price-x.price:k==="az"?x.name.localeCompare(y.name,"he"):(y.ts||0)-(x.ts||0));
+ return a;
+}
+function render(){
+ renderCats();
+ const a=list();
+ $("cnt").textContent=a.length+" מוצרים";
+ $("grid").innerHTML=a.map(p=>`<div class="card" data-id="${esc(p.id)}"><img class="im" loading="lazy" src="${esc(imgUrl(p))}" alt=""><div class="in"><h3>${esc(p.name)}</h3><div class="price">${fmt(p.price)}</div><div class="tag">${esc(p.cat)}</div></div></div>`).join("");
+ $("grid").querySelectorAll(".card").forEach(c=>c.onclick=()=>showProduct(c.dataset.id));
+ const e=$("empty");
+ if(!S.ready){e.hidden=false;e.textContent="טוען מוצרים..."}
+ else if(!S.db){e.hidden=false;e.textContent="לא ניתן לטעון את המוצרים כרגע. נסו לרענן."}
+ else if(!a.length){e.hidden=false;e.textContent=S.products.length?"לא נמצאו מוצרים תואמים":"עדיין לא פורסמו מוצרים."}
+ else e.hidden=true;
+}
+function closeM(){$("modal").innerHTML=""}
+function modal(html){$("modal").innerHTML=`<div class="modal" onclick="if(event.target===this)closeM()"><div class="box">${html}</div></div>`}
+
+function showProduct(id){
+ const p=S.products.find(x=>x.id===id);if(!p)return;
+ const ims=(p.images||[]).map(i=>"/uploads/"+i);
+ const num=(S.wa||"").replace(/\D/g,"");
+ const msg=encodeURIComponent(`היי, אני מתעניין/ת במוצר "${p.name}" (${fmt(p.price)}) באתר Banya Sophie`);
+ modal(`<div class="row" style="justify-content:space-between"><b style="font-size:20px">${esc(p.name)}</b><button class="btn alt" onclick="closeM()">✕</button></div>
+ <img class="main" id="mainimg" src="${esc(imgUrl(p))}" alt="">
+ ${ims.length>1?`<div class="thumbs">${ims.map(u=>`<img src="${esc(u)}" onclick="$('mainimg').src=this.src">`).join("")}</div>`:""}
+ <div class="price" style="font-size:24px;margin-top:8px">${fmt(p.price)}</div>
+ <div class="tag">${esc(ICON[p.cat]||"")} ${esc(p.cat)}</div>
+ <p style="white-space:pre-wrap">${esc(p.desc)}</p>
+ ${num?`<a class="wa" target="_blank" rel="noopener" href="https://wa.me/${num}?text=${msg}">💬 צור קשר בוואטסאפ</a>`:`<div class="note">מספר הוואטסאפ של המוכר עדיין לא הוגדר.</div>`}`);
+}
+
+/* ---- Admin ---- */
+function openAdmin(){
+ if(S.admin)return adminPanel();
+ modal(`<div class="row" style="justify-content:space-between"><b style="font-size:20px">🔒 כניסת מנהל</b><button class="btn alt" onclick="closeM()">✕</button></div>
+ <div class="f" style="margin-top:12px"><div id="gbtn" style="display:flex;justify-content:center"></div><div id="pwbox" class="f"><input id="pw" type="password" placeholder="סיסמה" onkeydown="if(event.key==='Enter')login()"><button class="btn" onclick="login()">כניסה עם סיסמה</button></div><div id="err" style="color:#d33"></div></div>`);
+ initGoogle();
+ setTimeout(()=>$("pw")&&$("pw").focus(),50);
+}
+async function initGoogle(){
+ const c=await api("GET","/api/config").catch(()=>({}));
+ if(!c.pw&&$("pwbox"))$("pwbox").hidden=true;
+ if(!c.gid)return;
+ if(!window.google){await new Promise(r=>{const e=document.createElement("script");e.src="https://accounts.google.com/gsi/client";e.onload=r;e.onerror=r;document.head.appendChild(e)})}
+ if(!window.google||!$("gbtn"))return;
+ google.accounts.id.initialize({client_id:c.gid,callback:async r=>{
+  try{await api("POST","/api/google",{credential:r.credential});S.admin=true;S.canWrite=true;adminPanel()}catch(e){$("err")&&($("err").textContent=e.message)}}});
+ google.accounts.id.renderButton($("gbtn"),{theme:"outline",size:"large",text:"signin_with",locale:"he"});
+}
+async function login(){
+ const r=await fetch("/api/login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({password:$("pw").value})});
+ if(!r.ok){$("err").textContent=(await r.json().catch(()=>({}))).error||"סיסמה שגויה";return}
+ S.admin=true;S.canWrite=true;adminPanel();
+}
+function adminPanel(){
+ const rows=S.products.slice().sort((a,b)=>(b.ts||0)-(a.ts||0)).map(p=>`<div class="arow"><img src="${esc(imgUrl(p))}"><div class="t"><b>${esc(p.name)}</b><div class="tag">${fmt(p.price)} · ${esc(p.cat)}</div></div><button class="btn alt" onclick="editForm('${esc(p.id)}')">עריכה</button><button class="btn red" onclick="delP('${esc(p.id)}')">מחיקה</button></div>`).join("")||'<div class="empty">אין מוצרים עדיין</div>';
+ modal(`<div class="row" style="justify-content:space-between"><b style="font-size:20px">⚙️ אזור ניהול</b><button class="btn alt" onclick="closeM()">✕</button></div>
+ ${S.canWrite?"":'<div class="note" style="margin:10px 0"></div>'}
+ <div class="row" style="margin:12px 0"><button class="btn" onclick="editForm()">+ מוצר חדש</button><button class="btn alt" onclick="settingsForm()">הגדרות וואטסאפ</button><button class="btn alt" onclick="fetch('/api/logout',{method:'POST'});S.admin=false;closeM()">יציאה</button></div>${rows}`);
+}
+let draft=[];
+function editForm(id){
+ const p=id?S.products.find(x=>x.id===id):null;
+ draft=p?[...(p.images||[])]:[];
+ modal(`<div class="row" style="justify-content:space-between"><b style="font-size:20px">${p?"עריכת מוצר":"מוצר חדש"}</b><button class="btn alt" onclick="adminPanel()">חזרה</button></div>
+ <div class="f" style="margin-top:12px">
+  <input id="fn" placeholder="שם המוצר" value="${esc(p?.name)}">
+  <textarea id="fd" rows="4" placeholder="תיאור">${esc(p?.desc)}</textarea>
+  <input id="fp" type="number" min="0" step="any" placeholder="מחיר (₪)" value="${esc(p?.price)}">
+  <select id="fc">${CATS.map(c=>`<option${p&&p.cat===c?" selected":""}>${c}</option>`).join("")}</select>
+  <input id="ff" type="file" accept="image/*" multiple onchange="upl(this)">
+  <div class="pv" id="pv"></div>
+  <div id="fe" style="color:#d33"></div>
+  <button class="btn" id="sv" onclick="saveP('${id||""}')">שמירה</button>
+ </div>`);
+ pv();
+}
+function pv(){$("pv").innerHTML=draft.map((d,i)=>`<div><img src="/uploads/${esc(d)}"><b onclick="draft.splice(${i},1);pv()">×</b></div>`).join("")}
+async function upl(inp){
+  $("fe").textContent="מעלה תמונות...";
+ try{for(const f of inp.files){const r=await api("POST","/api/upload",{data:await toURL(await shrink(f))});draft.push(r.id)}$("fe").textContent="";pv()}
+ catch(e){$("fe").textContent="שגיאה בהעלאה: "+(e.message||e.code||"")}
+ inp.value="";
+}
+function shrink(f){ // resize big photos so the site stays fast
+ return new Promise(res=>{const i=new Image(),u=URL.createObjectURL(f);i.onload=()=>{const m=1200,k=Math.min(1,m/Math.max(i.width,i.height));if(k===1&&f.size<600000)return res(f);const c=document.createElement("canvas");c.width=i.width*k;c.height=i.height*k;c.getContext("2d").drawImage(i,0,0,c.width,c.height);c.toBlob(b=>res(b||f),"image/jpeg",.85)};i.onerror=()=>res(f);i.src=u})
+}
+async function saveP(id){
+ const name=$("fn").value.trim(),price=parseFloat($("fp").value);
+ if(!name||isNaN(price)){$("fe").textContent="יש למלא שם ומחיר";return}
+ const old=id&&S.products.find(x=>x.id===id);
+ const data={name,desc:$("fd").value.trim(),price,cat:$("fc").value,images:draft,ts:old?.ts||Date.now()};
+ $("sv").disabled=true;
+ try{await api(id?"PUT":"POST",id?"/api/products/"+id:"/api/products",data);await load();adminPanel()}
+ catch(e){$("sv").disabled=false;$("fe").textContent="השמירה נכשלה (רק הבעלים יכול לפרסם): "+(e.message||e.code||"")}
+}
+async function delP(id){
+ if(!confirm0(id))return;
+}
+function confirm0(id){ // in-page confirmation (confirm() is blocked in published pages)
+ modal(`<b>למחוק את המוצר?</b><div class="row" style="margin-top:14px"><button class="btn red" id="yes">כן, מחק</button><button class="btn alt" onclick="adminPanel()">ביטול</button></div><div id="fe" style="color:#d33;margin-top:8px"></div>`);
+ $("yes").onclick=async()=>{try{await api("DELETE","/api/products/"+id);await load();adminPanel()}catch(e){$("fe").textContent="המחיקה נכשלה: "+(e.message||e.code||"")}};
+ return false;
+}
+function settingsForm(){
+ modal(`<div class="row" style="justify-content:space-between"><b style="font-size:20px">הגדרות</b><button class="btn alt" onclick="adminPanel()">חזרה</button></div>
+ <div class="f" style="margin-top:12px"><label>מספר וואטסאפ (כולל קידומת מדינה, למשל 972501234567)</label><input id="wn" inputmode="tel" value="${esc(S.wa)}" placeholder="972501234567"><div id="fe" style="color:#d33"></div><button class="btn" onclick="saveWa()">שמירה</button></div>`);
+}
+async function saveWa(){
+ try{S.wa=(await api("PUT","/api/settings",{wa:$("wn").value.trim()})).wa;adminPanel()}
+ catch(e){$("fe").textContent="השמירה נכשלה: "+(e.message||e.code||"")}
+}
+
+/* ---- Server API ---- */
+async function api(m,u,b){const r=await fetch(u,{method:m,headers:{"Content-Type":"application/json"},body:b?JSON.stringify(b):undefined});const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.error||r.status);return d}
+const toURL=b=>new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result);f.readAsDataURL(b)});
+async function load(){S.products=await api("GET","/api/products");render()}
+S.db=true;render();
+(async()=>{
+ try{S.products=await api("GET","/api/products");S.wa=(await api("GET","/api/settings")).wa||"";S.admin=(await api("GET","/api/me")).admin;S.canWrite=S.admin}catch(e){S.db=false}
+ S.ready=true;render();
+})();
+</script>
+</body>
+</html>
